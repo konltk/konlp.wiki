@@ -1,0 +1,96 @@
+# NLPK structure
+```
+nlpk
+    |setup.py            패키지를 설치하기위한 설정 파일
+    |nlpk                nlpk 폴더
+        |app             
+        |ccg
+        |chat            chat-bot
+        |chunk           chunker
+        |classify        
+        |cluster         
+        |corpus         
+        |draw
+        |inference
+        |kma             Korean morphological analyzer
+        |metrics
+        |misc
+        |parse           parser
+        |sem             
+        |sentiment
+        |stem            stemming
+        |tag             tagger
+        |tbl
+        |test
+        |tokenize        tokenizer
+        |translate
+```
+nlpk는 위의 구조처럼 최상위에 `setup.py`와 nlpk 폴더를 가집니다.  
+
+## setup.py
+`setup.py`는 nlpk를 설치하기 위한 설정파일입니다.  
+
+## nlpk package
+nlpk 폴더 안에는 한국어 자연어 처리 도구들을 구분하기 위한 module directory 들이 있습니다.  
+한국어 형태소 분석기를 가지는 패키지는 `kma`, 파서를 가지는 패키지는 `parser`등으로 구성되어 있습니다.  
+
+# module structure 
+```
+<module>
+    | api.py
+
+    | <sample_module1>
+        | data
+        | src 
+        | lib
+            | c
+            | java
+        | requirements.txt
+        | module1.py
+
+    | <sample_module2>
+        | data
+        | src 
+        | lib
+            | c
+            | java
+        | requirements.txt
+        | module2.py
+
+    ....
+````
+각 module directory 구조는 위와 같습니다. `api.py` 와 `module` 폴더들로 구성되어 있습니다.  
+`module` 폴더들은 위에서 `sample_module1`, `sample_module2` 등을 말합니다. 
+
+## api.py
+```
+ex) kma/api.py
+
+class KmaI:
+    @abstractmethod
+    def analyze(self, string):
+        raise NotImplementedError()
+    
+    ...
+```
+module directory 안에는 항상 `api.py` 파일이 존재합니다. 이 파일에는 각 module를 대표하는 interface가 있습니다. interface를 상속하면 필수로 구현해야 하는 method들이 존재합니다. 이는 method위에 abstractmethod로 annotation 되어있습니다.  
+이 `api.py` 파일안의 interface를 상속하셔서 각자의 프로그램을 구현해주셔야 합니다. 
+
+## module
+각자의 모듈들을 구분하기 위해서 이와 같은 폴더로 구성합니다. 예를 들어, `kma` module directory 안에는 `klt` 모듈이 존재합니다. 
+이 폴더안에는 `data`, `src`, `lib`, `requirements.txt`, `module.py` 들이 존재해야 합니다.  
+
+### data
+`data` 폴더는 사전이나 모델 파일, 혹은 기타 필요한 자원들을 저장하는 폴더입니다. 이 폴더안에 파일들이 존재할 경우 `setup.py` 안에 있는 `data_files` 리스트에 내용을 추가해주시면 됩니다. 
+
+### src
+module을 구현할 코드들을 저장하는 폴더입니다. 
+
+### lib
+외부 라이브러리 파일들을 저장하는 폴더입니다. 만약 C언어로 구성된 shared library 파일을 저장해야 한다면 `lib` 폴더 안에 하위 폴더로 `C`폴더를 만들어 그 안에 저장해주세요. JAVA로 만든 jar 파일이면 `lib/java` 안에다 저장해주시면 됩니다. 마찬가지로 이 폴더안에 파일들이 존재하면 `setup.py`파일의 `package_data`내용을 추가해주시면 됩니다. 
+
+### requirements.txt
+만약 모듈을 실행 할 때 따로 설치를 해야하는 파이썬 라이브러리가 있으면 `requirements.txt`파일을 만들어주세요. 이 파일은 한라인에 하나씩 필요한 라이브러리 파일들을 기술하시면 됩니다. 
+
+### module.py
+`api.py` 안의 interface를 상속하여 구현한 파일입니다. 이름은 자유롭게 작성하시면 됩니다. konltk를 import 할 때, 이 파일을 이용하여 모듈의 기능을 사용할 수 있습니다. 따라서 이 파일은 모듈을 대표하는 인터페이스 역할을 하게 됩니다. 
