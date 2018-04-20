@@ -1,9 +1,9 @@
-NLPK의 code rule은 기본적으로 [PEP 8](https://www.python.org/dev/peps/pep-0008/)을 따릅니다.  
-이 문서에서는 NLPK의 Code Rule중 중요하게 다루는 기본 규칙에 대해서 명시합니다.  
-이 문서에 없는 규칙은 [PEP 8](https://www.python.org/dev/peps/pep-0008/), [PEP 8 on NLPK](https://github.com/konltk/nlpk/wiki/PEP-8-:-Style-Guide-for-Python-Code)에서 확인하시면 됩니다.  
+konlp의 code rule은 기본적으로 [PEP 8](https://www.python.org/dev/peps/pep-0008/)을 따릅니다.  
+이 문서에서는 konlp의 Code Rule중 중요하게 다루는 기본 규칙에 대해서 명시합니다.  
+이 문서에 없는 규칙은 [PEP 8](https://www.python.org/dev/peps/pep-0008/), [PEP 8 on konlp](https://github.com/konltk/konlp/wiki/PEP-8-:-Style-Guide-for-Python-Code)에서 확인하시면 됩니다.  
   
   
-# [Indentation](https://github.com/konltk/nlpk/wiki/PEP-8-:-Style-Guide-for-Python-Code#indentation)
+# [Indentation](https://github.com/konltk/konlp/wiki/PEP-8-:-Style-Guide-for-Python-Code#indentation)
 들여쓰기는 4개의 공백 문자(space)를 사용합니다. 탭 문자(\t)가 아닌 공백 문자(space)입니다.  
 소괄호, 중괄호, 대괄호를 쓸 때는 여러 줄을 사용할 수 있습니다. 여러줄을 사용할 때에는 보기 편하게 들여쓰기를 맞춰야합니다.  
 ```
@@ -23,7 +23,7 @@ foo = long_function_name(
     var_three, var_four)
 ```
 
-# [Naming Rule](https://github.com/konltk/nlpk/wiki/PEP-8-:-Style-Guide-for-Python-Code#naming-conventions)
+# [Naming Rule](https://github.com/konltk/konlp/wiki/PEP-8-:-Style-Guide-for-Python-Code#naming-conventions)
 ## Encoding
 기본적으로 encoding은 `UTF8`로 사용합니다.  
   
@@ -91,7 +91,7 @@ _single_leading_underscore: 내부적으로 사용되는 변수
 single_trailing_underscore_:파이썬 기본 키워드와 충돌을 피할 때
 ```
   
-# [docstring](https://github.com/konltk/nlpk/wiki/PEP-8-:-Style-Guide-for-Python-Code#documentation-strings)
+# [docstring](https://github.com/konltk/konlp/wiki/PEP-8-:-Style-Guide-for-Python-Code#documentation-strings)
 KoNLTK에서는 docstring은 [google style](https://google.github.io/styleguide/pyguide.html#Comments)을 따릅니다. [(예제 코드)](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html)  
   
 * docstring은 각 class와 function정의 밑에 써주시면 됩니다.
