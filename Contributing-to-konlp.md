@@ -3,10 +3,9 @@
 # Code and Issues
 `konlp`의 코드와 issues는 [GitHub](https://github.com/konltk/konlp)에서 관리됩니다.  
 또한 [KoNLTK Repositories](https://github.com/konltk?tab=repositories)에 다른 프로젝트도 있습니다.  
-* konltk/konlp : konlp의 main repository로 Korean Natural Language Tooklkit를 관리합니다. 
+* konltk/konlp : konlp의 main repository로 Korean Natural Language Toolkit를 관리합니다. 
 * konltk/corpora : 현재 진행중으로 앞으로 한국어 말뭉치를 제공할 예정입니다. 
-* konltk/kconv_Cython : 한국어 encoding convertor를 관리하고 있고 Cython를 이용한 wrapping을 통해 동적 라이브러리 생성을  진행중입니다. 
-* ~~konltk/kma_PyObject_Extension : `nouns`, `morpha`기능을 `c api`를 이용하여 라이브러리 생성하는 repository~~
+* konltk/kconv_Cython : euc-kr, cp949, utf-8 encoding convertor를 Cython를 이용하여 wrapping하는 방식으로 동적 라이브러리 생성을 진행중입니다. 
 * konltk/konltk.github.io : [konltk 홈페이지](www.konltk.org)를 관리하는 git repository입니다. 
 
 # Development priotities
@@ -18,9 +17,9 @@
 ## 오픈소스에 contribution 하기
 현재 `KoNLTK`는 특정 환경에서 진행되고 있습니다.  
 * OS: `Ubuntu 16.04`
-* Python Version: `3.5` or over
+* Python Version: `3.5`
   
-[konltk 홈페이지](konltk.org) 에 작성된 [오픈소스에 contribution하기](http://www.konltk.org/documents/%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4%EC%97%90-contribution-%ED%95%98%EA%B8%B0/)가 있습니다.  
+~~[konltk 홈페이지](konltk.org) 에 작성된 [오픈소스에 contribution하기](http://www.konltk.org/documents/%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4%EC%97%90-contribution-%ED%95%98%EA%B8%B0/)가 있습니다.~~
 
 ## Setting up a Development Environment
 메인 repository인 [konltk/konlp](https://github.com/konltk/konlp)를 local 개발 환경에 셋팅하는 법:  
