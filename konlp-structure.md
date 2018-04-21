@@ -83,26 +83,125 @@ class KmaI:
     
     ...
 ```
-Package directory 안에는 `api.py` 파일을 가지고 있는 Package들이 있습니다. 이 파일에는 각 module에서 기본적으로 제공을 해줘야 하는  interface class가 존재합니다. 그 class interface를 상속하면 필수로 구현해야 하는 method들이 존재합니다. 이는 method위에 abstractmethod로 annotation 되어있습니다. 이 `api.py` 파일안의 interface를 상속하셔서 각자의 프로그램을 구현해주셔야 합니다. 
+Package directory 안에는 `api.py` 파일을 가지고 있는 Package들이 있습니다. 이 파일에는 각 module에서 기본적으로 제공을 해줘야 하는  interface class가 존재합니다. 그 class interface를 상속하면 필수로 구현해야 하는 method들이 존재합니다. 이는 method위에 abstractmethod로 annotation 되어있습니다. 이 `api.py`와 연관 된 모듈은 `api.py` 파일안의 interface를 상속하셔서 각자의 프로그램을 구현해주셔야 합니다. 
+
+## sample_module.py
+`api.py` 안의 interface를 상속하여 구현한 파일입니다. 이름은 module를 잘 나타내는 이름으로 작성하시면 됩니다. 
+
+`kma`에 `klt.py` module를 구현한다고 하면 user들은 아래와 같이 사용을 합니다. 
+
+```
+from konlp.kma import klt
+
+klt.nouns()
+```
+즉 sample_module.py는 python user들이 사용하는 각 모듈의 기능을 담당합니다. 
 
 ## module's dependency
 각 module들의 dependency위해서 각 package에는 세개의 폴더(data, lib, src)들이 존재합니다.  
-각자의 모듈들을 구분하기 위해서 이와 같은 폴더로 구성합니다. 예를 들어, `kma` package 안에는 `klt` 모듈이 존재합니다. 
-이 폴더안에는 `data`, `src`, `lib`, `requirements.txt`, `module.py` 들이 존재해야 합니다.  
+예를 들어, `kma` package 안에는 `klt` 모듈을 구현을 한다고 한다면 `data`, `src`, `lib`의 directory에 각 module 이름으로 
+명명된 directory를 만들고, 그 directory에 각 module dependencies를 위치하도록 합니다. 
+`klt` 모듈을 예를 들어 설명을 한다면 
 
+```
+kma # package name 
+    | data # data and config files to each module 
+        | klt
+            | config # For configuration files to each module
+                | klt.ini
+                | config_file.txt
+                | requirements.txt # for dependency  library to each module, for example, tensorflow>=1.4.0
+            | data 
+                | klt-dictionary.txt 
+    | lib  # for dynamic and static library to each module
+        | klt # for 32bit right away
+            | 32bit.so
+            | lib64 # If you use 64 bit, make `lib64` directory
+                | 64bit.so
+    | src # source files to each modules
+        | klt
+            | klt-function.py  # for each dependency
+            | klt-naming.py
+    | api.py
+    | klt.py  # klt.py implements Korean morpheme analysis, inheriting interface(kmaI) in `api.py`.
+..
+```
 ### data
-`data` 폴더는 사전이나 모델 파일, 혹은 기타 필요한 자원들을 저장하는 폴더입니다. 이 폴더안에 파일들이 존재할 경우 `setup.py` 안에 있는 `data_files` 리스트에 내용을 추가해주시면 됩니다. 
+`data` 폴더는 사전이나 모델 파일, 혹은 기타 필요한 자원들을 저장하는 폴더입니다. 각 모듈은 모듈의 이름의 폴더를 만들고, 그 아래에 다시 
+`data` 그리고 `config`라는 폴더를 만들어 module의 dependent data를 관리합니다. 또한, `config`라는 폴더에는 만약 외부 python library를 이용하신다면 requirements.txt라는 텍스트 파일을 생성하여 명시합니다. 
+
+```
+| data # data and config files to each module 
+    | klt
+       | config # For configuration files to each module
+           | klt.ini
+           | config_file.txt
+           | requirements.txt # for dependency  library to each module, for example, tensorflow>=1.4.0
+       | data
+           | klt-dictionary.txt 
+```
+**requirements.txt** : 만약 모듈을 실행 할 때 따로 설치를 해야하는 파이썬 라이브러리가 있으면 `requirements.txt`파일을 만들어주세요. 이 파일은 한라인에 하나씩 필요한 라이브러리 파일들을 아래 예시와 같이 기술하시면 됩니다. 
+ 
+```
+pylint>=1.1.0
+numpy>=1.8.0
+scipy>=0.13.2
+matplotlib>=1.3.1
+scikit-learn>=0.14.1
+python-crfsuite>=0.8.2
+gensim>=0.11.1
+pyparsing>=2.0.3
+twython>=3.2.0
+six>=1.10.0
+```
 
 ### src
-module 구현에 있어서 module과 dependency가 강한 타 언어 소스코드들을 저장하는 곳입니다.  
-순수 파이썬 코드들은 `konlp/<package>/<module>/` 에 저장해 주세요. 
+
+module 구현에 있어서 module과 dependency가 강한 소스코드들을 저장하는 곳입니다.  
+
+```
+| src # source files to each modules
+   | klt
+      | klt-function.py  # for each dependency
+      | klt-naming.py
+```
+
+만약 각 module에 dependent python file을 만들었다면 위와 같이 `src` directory 아래에 각 module의 이름의 directory를 만들어 관리합니다. 또한 만약 타 언어와 dependency가 있을 시 아래과 같은 구조로 분할을 합니다. 
+
+```
+| src # source files to each modules
+   | klt
+      | c # for C/C++ languages directory
+        | klt-function.h
+        | klt-function.c
+      | klt-function.py  # for each dependency
+      | klt-naming.py
+```
 
 ### lib
-외부 라이브러리 파일들을 저장하는 폴더입니다. 만약 C언어로 구성된 shared library 파일을 저장해야 한다면 `lib` 폴더 안에 하위 폴더로 `C`폴더를 만들어 그 안에 저장해주세요. JAVA로 만든 jar 파일이면 `lib/java` 안에다 저장해주시면 됩니다. 마찬가지로 이 폴더안에 파일들이 존재하면 `setup.py`파일의 `package_data`내용을 추가해주시면 됩니다.  
-권장사항으로 각 외부 라이브러리 파일들의 아키텍쳐 구분이 가능하다면 구분해서 파일을 올려주세요. 
 
-### requirements.txt
-만약 모듈을 실행 할 때 따로 설치를 해야하는 파이썬 라이브러리가 있으면 `requirements.txt`파일을 만들어주세요. 이 파일은 한라인에 하나씩 필요한 라이브러리 파일들을 기술하시면 됩니다. 
+각 모듈의 동적, 정적 라이브러리 파일들을 저장하는 폴더입니다. 
 
-### module.py
-`api.py` 안의 interface를 상속하여 구현한 파일입니다. 이름은 자유롭게 작성하시면 됩니다. konltk를 import 할 때, 이 파일을 이용하여 모듈의 기능을 사용할 수 있습니다. 따라서 이 파일은 모듈을 대표하는 인터페이스 역할을 하게 됩니다. 
+아래의 예제는 전적으로 GCC를 이용한 shared object만 이용할시 아래와 같은 구조로 사용하시면 됩니다. 
+
+```
+| lib  # for dynamic and static library to each module
+    | klt # for 32bit right away
+       | 32bit.so
+       | lib64 # If you use 64 bit, make `lib64` directory
+          | 64bit.so
+```
+
+만약 다양한 언어들로 구성된 dynamic, static library를 이용한다면 언어별로 구분을 아래와 같이 해주시면 됩니다. 
+
+```
+| lib  # for dynamic and static library to each module
+    | klt # for 32bit right away
+       | c # in the case of using GCC 
+         | 32bit.so
+         | lib64 # If you use 64 bit, make `lib64` directory
+             | 64bit.so
+       | java
+          .....
+``` 
+즉, 위처럼 만약 C언어로 구성된 shared library 파일을 저장해야 한다면 `lib/module` 폴더 안에 하위 폴더로 `C`폴더를 만들어 그 안에 저장해주세요. JAVA로 만든 jar 파일이면 `lib/java` 안에다 저장해주시면 됩니다. 
