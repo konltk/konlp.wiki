@@ -88,7 +88,7 @@ Package directory 안에는 `api.py` 파일이 있습니다. 이 파일에는 �
 ## sample_module.py
 `api.py` 안의 interface를 상속하여 구현한 파일입니다. 이름은 module를 잘 나타내는 이름으로 작성하시면 됩니다. 
 
-`kma`에 `klt.py` module를 구현한다고 하면 user들은 아래와 같이 사용을 합니다. 
+`kma`에 `klt.py` module를 구현한다고 하면 user들은 아래와 같이 사용합니다. 
 
 ```
 from konlp.kma import klt
@@ -101,6 +101,7 @@ klt.nouns()
 각 module들의 dependency위해서 각 package에는 세개의 폴더(data, lib, src)들이 존재합니다.  
 예를 들어, `kma` package 안에는 `klt` 모듈을 구현을 한다고 한다면 `data`, `src`, `lib`의 directory에 각 module 이름으로 
 명명된 directory를 만들고, 그 directory에 각 module dependencies를 위치하도록 합니다. 
+
 `klt` 모듈을 예를 들어 설명을 한다면 
 
 ```
