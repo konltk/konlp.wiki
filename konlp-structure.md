@@ -32,35 +32,45 @@ konlp는 위의 구조처럼 최상위에 `setup.py`와 konlp 폴더를 가집�
 
 ## konlp packages
 konlp 폴더 안에는 한국어 자연어 처리 도구들을 구분하기 위한 package 들이 있습니다.  
-한국어 형태소 분석기를 가지는 패키지는 `kma`, 파서를 가지는 패키지는 `parser`등으로 구성되어 있습니다.  
+한국어 형태소 분석기를 가지는 패키지는 `kma`, 파서를 가지는 패키지는 `parser`등으로 구성되어 있습니다.
 
 # package structure 
 ```
 <package>
+    | data
+        | sample_module1
+            | config
+                | requirements.txt
+                | config_file.txt
+            | data 
+                | data.txt
+        | sample_module2
+            | config
+                | requirements.txt
+                | config_file.txt
+            | data 
+                | data.txt
+    | lib
+        | sample_module1
+            | 32bit.so
+            | lib64
+                | 64bit.so
+        | sample_module2
+            | 32bit.so
+            | lib64
+                | 64bit.so  
+    | src
+        | sample_module1
+            | each_source_files
+        | sample_module2
+            | each_source_files 
     | api.py
-
-    | <sample_module1>
-        | data
-        | src 
-        | lib
-            | c
-            | java
-        | requirements.txt
-        | module1.py
-
-    | <sample_module2>
-        | data
-        | src 
-        | lib
-            | c
-            | java
-        | requirements.txt
-        | module2.py
-
+    | sample_module1.py
+    | sample_module2.py
     ....
 ````
-각 package들의 구조는 위와 같습니다. `api.py` 와 `module` 폴더들로 구성되어 있습니다.  
-`module` 폴더들은 위에서 `sample_module1`, `sample_module2` 등을 말합니다. 
+각 package들의 구조는 위와 같습니다. `api.py`, `module.py`으로 Python file들로 구성되었습니다. 
+그리고 각 모듈들의 Dependency를 위해서 각 Package들은 data, lib 그리고 src의 세개의 폴더로 구성되었습니다.  
 
 ## api.py
 ```
@@ -73,10 +83,10 @@ class KmaI:
     
     ...
 ```
-module directory 안에는 항상 `api.py` 파일이 존재합니다. 이 파일에는 각 module를 대표하는 interface가 있습니다. interface를 상속하면 필수로 구현해야 하는 method들이 존재합니다. 이는 method위에 abstractmethod로 annotation 되어있습니다.  
-이 `api.py` 파일안의 interface를 상속하셔서 각자의 프로그램을 구현해주셔야 합니다. 
+Package directory 안에는 `api.py` 파일을 가지고 있는 Package들이 있습니다. 이 파일에는 각 module에서 기본적으로 제공을 해줘야 하는  interface class가 존재합니다. 그 class interface를 상속하면 필수로 구현해야 하는 method들이 존재합니다. 이는 method위에 abstractmethod로 annotation 되어있습니다. 이 `api.py` 파일안의 interface를 상속하셔서 각자의 프로그램을 구현해주셔야 합니다. 
 
-## module
+## module's dependency
+각 module들의 dependency위해서 각 package에는 세개의 폴더(data, lib, src)들이 존재합니다.  
 각자의 모듈들을 구분하기 위해서 이와 같은 폴더로 구성합니다. 예를 들어, `kma` package 안에는 `klt` 모듈이 존재합니다. 
 이 폴더안에는 `data`, `src`, `lib`, `requirements.txt`, `module.py` 들이 존재해야 합니다.  
 
