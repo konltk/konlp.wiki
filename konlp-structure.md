@@ -141,7 +141,7 @@ kma # package name
        | data
            | klt-dictionary.txt 
 ```
-**requirements.txt** : 만약 모듈을 실행 할 때 따로 설치를 해야하는 파이썬 라이브러리가 있으면 `requirements.txt`파일을 만들어주세요. 이 파일은 한라인에 하나씩 필요한 라이브러리 파일들을 아래 예시와 같이 기술하시면 됩니다. 
+- **requirements.txt** : 만약 모듈을 실행 할 때 따로 설치를 해야하는 파이썬 라이브러리가 있으면 `data/klt(module)/config/requirements.txt`파일를 만들어주세요. 이 파일은 한라인에 하나씩 필요한 라이브러리 파일들을 아래 예시와 같이 기술하시면 됩니다. 
  
 ```
 pylint>=1.1.0
@@ -167,7 +167,9 @@ module 구현에 있어서 module과 dependency가 강한 소스코드들을 저
       | klt-naming.py
 ```
 
-만약 각 module에 dependent python file을 만들었다면 위와 같이 `src` directory 아래에 각 module의 이름의 directory를 만들어 관리합니다. 또한 만약 타 언어와 dependency가 있을 시 아래과 같은 구조로 분할을 합니다. 
+만약 각 module에 dependent python file을 만들었다면 위와 같이 `src` directory 아래에 각 module의 이름의 directory를 만들어 관리합니다. 또한 만약 타 언어와 dependency가 있을 시 아래과 같은 구조로 분할합니다. 
+
+- **권장 사항:** 외부 언어에 dependency가 있을 dynamic library 생성하길 권장합니다. 
 
 ```
 | src # source files to each modules
