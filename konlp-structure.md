@@ -85,6 +85,9 @@ class KmaI:
 ```
 Package directory 안에는 `api.py` 파일이 있습니다. 이 파일에는 각 module에서 기본적으로 제공을 해줘야 하는 interface class가 존재합니다. 즉, class interface를 상속하면 필수로 구현해야 하는 method들이 존재합니다. 이는 method위에 abstractmethod로 annotation 되어있습니다. 이 `api.py`와 연관 된 모듈은 `api.py` 파일안의 interface를 상속하셔서 각자의 프로그램을 구현해주셔야 합니다. 
 
+
+**하지만** 이 `api.py` 파일안에 구현된 interface 내용과 상관 없는 module은 상속을 하지 않아도 됩니다. 
+
 ## sample_module.py
 `api.py` 안의 interface를 상속하여 구현한 파일입니다. 이름은 module를 잘 나타내는 이름으로 작성하시면 됩니다. 
 
