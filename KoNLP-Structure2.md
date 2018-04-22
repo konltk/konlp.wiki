@@ -28,9 +28,11 @@ konlp
 konlp는 위의 구조처럼 최상위에 `setup.py`와 konlp 폴더를 가집니다.  
 
 ## setup.py
+
 `setup.py`는 konlp를 설치하기 위한 설정파일입니다.  
 
 ## konlp packages
+
 konlp 폴더 안에는 한국어 자연어 처리 도구들을 구분하기 위한 package 들이 있습니다.  
 한국어 형태소 분석기를 가지는 패키지는 `kma`, 파서를 가지는 패키지는 `parser`, `tokenize`, `tag`, `chunk`와 같은 Korean Natural Language Processing을 위한 다양한 package 등으로 구성되어 있습니다.
 
@@ -189,7 +191,7 @@ six>=1.10.0
                    | 64bit.so
 ```
 
-만약 다양한 언어들로 구성된 dynamic, static library를 이용한다면 언어별로 구분을 아래와 같이 해주시면 됩니다. 
+만약 다양한 언어들로 구성된 dynamic library를 이용한다면 언어별로 구분을 아래와 같이 해주시면 됩니다. 
 
 ```
 | kma # package name 
@@ -202,14 +204,14 @@ six>=1.10.0
                  | lib64 # If you use 64 bit, make `lib64` directory
                     | 64bit.so
                | java
-          .....
+               .....
 ``` 
 즉, 위처럼 만약 C언어로 구성된 shared library 파일을 저장해야 한다면 `lib/module` 폴더 안에 하위 폴더로 `C`폴더를 만들어 그 안에 저장해주세요. JAVA로 만든 jar 파일이면 `lib/java` 안에다 저장해주시면 됩니다. 
 
 
 ### src
 
-module 구현에 있어서 module과 dependency가 강한 소스코드들을 저장하는 곳입니다.  
+module 구현에 있어서 module과 dependency가 강한 외부 언어 소스코드들을 저장하는 곳입니다.
 
 ```
  | kma # package name 
