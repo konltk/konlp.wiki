@@ -36,8 +36,10 @@ konlp 폴더 안에는 한국어 자연어 처리 도구들을 구분하기 위�
 한국어 형태소 분석기를 가지는 패키지는 `kma`, 파서를 가지는 패키지는 `parser`, `tokenize`, `tag`, `chunk`와 같은 Korean Natural Language Processing을 위한 다양한 package 등으로 구성되어 있습니다.
 
 # The basic structure per package 
+
 ```
-<module>
+<Package>
+    | __init__.py
     | api.py
     | <sample_module1>
         | data
@@ -54,7 +56,7 @@ konlp 폴더 안에는 한국어 자연어 처리 도구들을 구분하기 위�
         | requirements.txt
         | LICENSE.txt
         | REAMDE.md
-        | module1.py
+        | sample_module1.py
 
     | <sample_module2>
         | data
@@ -71,7 +73,7 @@ konlp 폴더 안에는 한국어 자연어 처리 도구들을 구분하기 위�
         | requirements.txt
         | LICENSE.txt
         | REAMDE.md
-        | module1.py
+        | sample_module2.py
       
     ....
 ````
@@ -94,18 +96,46 @@ Package directory 안에는 `api.py` 파일이 있습니다. 이 파일에는 �
 
 **하지만** 이 `api.py` 파일안에 구현된 interface 내용과 상관 없는 module은 상속을 하지 않아도 됩니다. 
 
-## module.py
-`api.py` 안의 interface를 상속하여 구현한 파일입니다. 이름은 module를 잘 나타내는 이름으로 작성하시면 됩니다. 
+## sample_module.py
+
+`api.py` 안의 interface를 상속하여 구현한 파일로 user와 communication를 하는 파일입니다. 
+
+이름은 module를 잘 나타내는 이름으로 작성하시면 됩니다. 
 
 `kma`에 `klt` module를 구현한다고 하면 user들은 아래와 같이 사용합니다. 
 
 ```
-from konlp.kam.klt import klt
+from konlp.kma.klt import klt
 
-klt.some.nouns()
+klt.nouns()
 ```
 
-즉 module.py는 python user들이 사용하는 각 모듈의 기능을 담당합니다. 
+즉 sample_module.py는 python user들이 사용하는 각 모듈의 기능을 담당합니다. 
+
+**user와 communication하는 파일은 꼭 __init__.py에 명시해주시기 바랍니다.**
+
+klt module을 예로 든다면 아래와 같습니다. 
+
+```
+## __init.py__
+
+from klt import klt
+
+
+## klt module structure
+<kma>
+    | __init__.py
+    | api.py
+    | <klt>
+        | data
+        | src 
+        | lib
+        | requirements.txt
+        | LICENSE.txt
+        | REAMDE.md
+        | klt.py
+```
+
 
 ## module
 
