@@ -163,7 +163,7 @@ konlp
        | requirements.txt
        | LICENSE.txt
        | REAMDE.md
-       | klt-interface.py
+       | klt.py # for interface
 ```
 
 `kma` package directory 안에는 `klt` 모듈 directory가 존재합니다. 이 폴더안에는 `data`, `src`, `lib`의 directory, `requirements.txt`, `python.py` file들이 존재합니다. 
