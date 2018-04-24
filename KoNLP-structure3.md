@@ -146,6 +146,7 @@ from klt import klt
 ```
 konlp
   | kma  # kma package
+    | __init__.py
     | api.py
     | klt
        | data
@@ -191,6 +192,7 @@ six>=1.10.0
 ```
 konlp
   | kma  # kma package
+    | __init__.py
     | api.py
     | klt
        | data
@@ -220,16 +222,15 @@ konlp
 
 ```
 | kma # package name 
-    | modules
-         | klt  # module name
-            | data
-            | lib
-               | c # in the case of using GCC 
-                 | 32bit.so
-                 | lib64 # If you use 64 bit, make `lib64` directory
-                    | 64bit.so
-               | java
-               .....
+   | klt  # module name
+      | data
+      | lib
+          | c # in the case of using GCC 
+            | 32bit.so
+            | lib64 # If you use 64 bit, make `lib64` directory
+                | 64bit.so
+            | java
+       .....
 ``` 
 
 즉, 위처럼 만약 C언어로 구성된 shared library 파일을 저장해야 한다면 `lib/module` 폴더 안에 하위 폴더로 `C`폴더를 만들어 그 안에 저장해주세요. JAVA로 만든 jar 파일이면 `lib/java` 안에다 저장해주시면 됩니다. 
@@ -240,12 +241,11 @@ module 구현에 있어서 module과 dependency가 강한 외부 언어 소스�
 
 ```
  | kma # package name 
-    | modules
-         | klt  # module name
-            | data
-            | lib
-            | src #(optional. if you use another language except for python, You must use this directory to separate)
-               | each_source_files 
+    | klt  # module name
+       | data
+       | lib
+       | src #(optional. if you use another language except for python, You must use this directory to separate)
+          | each_source_files 
 ```
 
 만약 각 module에 dependent python file을 만들었다면 위와 같이 `src` directory 아래에 각 module의 이름의 directory를 만들어 관리합니다. 또한 만약 타 언어와 dependency가 있을 시 아래과 같은 구조로 분할합니다. 
@@ -254,14 +254,13 @@ module 구현에 있어서 module과 dependency가 강한 외부 언어 소스�
 
 ```
  | kma # package name 
-    | modules
-         | klt  # module name
-            | data
-            | lib
-            | src #(optional. if you use another language except for python, You must use this directory to separate)
-              | c # for C/C++ languages directory
-                | klt-function.h
-                | klt-function.c
-           | klt-function.py  # for each dependency
-           | klt-naming.py
+    | klt  # module name
+        | data
+        | lib
+        | src #(optional. if you use another language except for python, You must use this directory to separate)
+           | c # for C/C++ languages directory
+             | klt-function.h
+             | klt-function.c
+        | klt-function.py  # for each dependency
+        | klt-naming.py
 ```
