@@ -21,7 +21,7 @@ konlp
         |stem            stemming
         |tag             tagger
         |tbl
-        |test
+        |test            For each module's test code to be managed
         |tokenize        tokenizer
         |translate
 ```
