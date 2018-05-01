@@ -1,6 +1,7 @@
 > python code를 테스트 하기 위해서는 다양한 방법이 있습니다.  
 > python에서 제공하는 _**unittest**_ 모듈도 있지만 _**pytest**_ 라는 쓰기 쉬운 패키지도 있습니다.  
-> 이번 글에서는 _**pytest**_ 사용법에 대해서 알아보겠습니다.  
+> 이번 글에서는 _**pytest**_ 사용법에 대해서 알아보겠습니다.   
+> 자세한 사용법은 [pytest.org](https://pytest.org/) 를 참고하세요
 
 # install 
 ```
