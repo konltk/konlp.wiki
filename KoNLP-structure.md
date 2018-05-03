@@ -112,7 +112,7 @@ klt.nouns()
 
 즉 sample_module.py는 python user들이 사용하는 각 모듈의 기능을 담당합니다. 
 
-**user와 communication하는 파일은 꼭 __init__.py에 명시해주시기 바랍니다.**
+**user와 communication하는 파일은 꼭 \_\_init\_\_.py에 명시해주시기 바랍니다.**
 
 klt module을 예로 든다면 아래와 같습니다. 
 
