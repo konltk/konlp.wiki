@@ -6,7 +6,7 @@
 * konltk/konlp : konlp의 main repository로 Korean Natural Language Toolkit를 관리합니다. 
 * konltk/corpora : 현재 진행중으로 앞으로 한국어 말뭉치를 제공할 예정입니다. 
 * konltk/kconv_Cython : euc-kr, cp949, utf-8 encoding convertor를 Cython를 이용하여 wrapping하는 방식으로 동적 라이브러리 생성을 진행중입니다. 
-* konltk/konltk.github.io : [konltk 홈페이지](www.konltk.org)를 관리하는 git repository입니다. 
+* konltk/konltk.github.io : [konltk 홈페이지](https://www.konltk.org)를 관리하는 git repository입니다. 
 
 # Development priotities
   
