@@ -19,7 +19,6 @@
 * OS: `Ubuntu 16.04`
 * Python Version: `3.5`
   
-~~[konltk 홈페이지](konltk.org) 에 작성된 [오픈소스에 contribution하기](http://www.konltk.org/documents/%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4%EC%97%90-contribution-%ED%95%98%EA%B8%B0/)가 있습니다.~~
 
 ## Setting up a Development Environment
 메인 repository인 [konltk/konlp](https://github.com/konltk/konlp)를 local 개발 환경에 셋팅하는 법:  
