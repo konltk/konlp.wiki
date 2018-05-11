@@ -19,6 +19,7 @@
 * OS: `Ubuntu 16.04`
 * Python Version: `3.5`
   
+contribution하는 방법에 대해서는 [konlp 코드 기여하기](https://github.com/konltk/konlp/wiki/KoNLP%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%97%90-%EC%BD%94%EB%93%9C-%EC%B6%94%EA%B0%80%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95)에 기술되어 있습니다.    
 
 ## Setting up a Development Environment
 메인 repository인 [konltk/konlp](https://github.com/konltk/konlp)를 local 개발 환경에 셋팅하는 법:  
