@@ -2,11 +2,21 @@ konlp의 code rule은 기본적으로 [PEP 8](https://www.python.org/dev/peps/pe
 이 문서에서는 konlp의 Code Rule중 중요하게 다루는 기본 규칙에 대해서 명시합니다.  
 이 문서에 없는 규칙은 [PEP 8](https://www.python.org/dev/peps/pep-0008/), [PEP 8 on konlp](https://github.com/konltk/konlp/wiki/PEP-8-:-Style-Guide-for-Python-Code)에서 확인하시면 됩니다.  
   
+# 외부 프로그램 실행 
+konlp에서 권장하는 사항은 subprocess를 사용하는 것입니다.  
+아래는 subprocess 를 사용하는 예제입니다. 
+'''python
+p = subprocess.Popen(cmd, stdin=stdin, stdout=stdout, stderr=stderr)
+(stdout, stderr) = p.communicate()
+if p.returncode != 0:
+    raise RuntimeError()
+'''
+
   
 # [Indentation](https://github.com/konltk/konlp/wiki/PEP-8-:-Style-Guide-for-Python-Code#indentation)
 들여쓰기는 4개의 공백 문자(space)를 사용합니다. 탭 문자(\t)가 아닌 공백 문자(space)입니다.  
 소괄호, 중괄호, 대괄호를 쓸 때는 여러 줄을 사용할 수 있습니다. 여러줄을 사용할 때에는 보기 편하게 들여쓰기를 맞춰야합니다.  
-```
+```python
 # 함수 인자 시작을 기준으로 수직 정렬하세요.
 foo = long_function_name(var_one, var_two,
                          var_three, var_four)
@@ -48,7 +58,7 @@ somepackage
   
 ## Class Name
 class는 CapWords(CamelCase)를 적용합니다.  
-```
+```python
 class Operator:
     pass
 
@@ -64,7 +74,7 @@ class SomeClassByCamelCase(BaseClass):
 ## Function and variable names
 함수의 이름은 소문자이며, 단어들 사이에는 밑줄(_)을 사용하여 구분을 합니다.  
 변수 이름은 함수 이름 규칙을 따릅니다.  
-```
+```python
 def foo():
     print('foo function call')
 
@@ -77,7 +87,7 @@ def some_long_name_function(some_variable):
 
 ## Contants
 상수는 대문자로 작성하고 단어들은 밑줄(_)로서 구분합니다.  
-```
+```python
 MAX_HANGUL_STRING_LEN = 0xFFFF
 HANGUL_JAUM_GIYEOK = 'ㄱ'
 ```
