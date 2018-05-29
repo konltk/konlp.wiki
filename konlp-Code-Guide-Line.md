@@ -5,12 +5,12 @@ konlp의 code rule은 기본적으로 [PEP 8](https://www.python.org/dev/peps/pe
 # 외부 프로그램 실행 
 konlp에서 권장하는 사항은 subprocess를 사용하는 것입니다.  
 아래는 subprocess 를 사용하는 예제입니다. 
-'''python
+```python
 p = subprocess.Popen(cmd, stdin=stdin, stdout=stdout, stderr=stderr)
 (stdout, stderr) = p.communicate()
 if p.returncode != 0:
     raise RuntimeError()
-'''
+```
 
   
 # [Indentation](https://github.com/konltk/konlp/wiki/PEP-8-:-Style-Guide-for-Python-Code#indentation)
