@@ -12,6 +12,21 @@ if p.returncode != 0:
     raise RuntimeError()
 ```
 
+# pyjnius 
+자바 라이브러리(jar)를 사용할 일이 있다면 pyjnius를 사용해주세요. 
+pyjnius를 사용할 때 jnius_config로 classpath를 설정할텐데 konlp에서는 자동으로 jar를 탐색하여 classpath를 추가하기 때문에 따로 classpath를 설정할 필요가 없습니다.  
+따라서 바로 jnius를 import 하여 쓸 수 있습니다.
+```python
+# 이 부분은 별도로 할 필요가 없습니다.
+# import jnius_config
+# jnius_config.add_classpath('some/jar/path')
+
+# 바로 jnius를 import하여 사용하시면 됩니다. 
+from jnius import autoclass
+jstr = autoclass('java.lang.String')
+```
+
+
   
 # [Indentation](https://github.com/konltk/konlp/wiki/PEP-8-:-Style-Guide-for-Python-Code#indentation)
 들여쓰기는 4개의 공백 문자(space)를 사용합니다. 탭 문자(\t)가 아닌 공백 문자(space)입니다.  
